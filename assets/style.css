@@ -134,3 +134,7 @@ footer a{color:var(--paper)}
 [hidden]{display:none!important}
 img{max-width:100%}
 body{margin:0}
+/* festival shows on the ticket list */
+.ticket.fest-ticket{outline:2px solid var(--brass);outline-offset:-6px}
+.ticket.fest-ticket .dow{color:var(--stamp)}
+.ticket .soon{font:600 13px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:rgba(26,33,49,.6);margin-top:6px}
