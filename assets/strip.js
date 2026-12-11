@@ -4,7 +4,12 @@
 document.querySelectorAll('.strip-nav').forEach(function(nav){
   var strip=nav.nextElementSibling;
   var all=Array.prototype.slice.call(strip.querySelectorAll('figure'));
-  for(var k=all.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=all[k];all[k]=all[j];all[j]=t;}
+  /* Shuffle, but never put two photos from the same show date side by side
+     (including last-to-first, since the strip wraps around). */
+  function date(f){var b=f.querySelector('figcaption b');return b?b.textContent:'';}
+  function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}}
+  function ok(a){for(var k=0;k<a.length;k++){if(a.length>1&&date(a[k])===date(a[(k+1)%a.length]))return false;}return true;}
+  for(var tries=0;tries<2000;tries++){shuffle(all);if(ok(all))break;}
   all.forEach(function(f){strip.appendChild(f);});
   var figs=strip.querySelectorAll('figure');
   if(!figs.length)return;
