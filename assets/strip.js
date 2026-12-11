@@ -1,7 +1,11 @@
-/* Photo strip: arrow buttons, arrow keys, and a gentle auto-advance that
-   pauses while someone is looking closely or interacting. */
+/* Photo strip: shuffled into a new random order on every visit, with arrow
+   buttons, arrow keys, and a gentle auto-advance that pauses while someone
+   is looking closely or interacting. */
 document.querySelectorAll('.strip-nav').forEach(function(nav){
   var strip=nav.nextElementSibling;
+  var all=Array.prototype.slice.call(strip.querySelectorAll('figure'));
+  for(var k=all.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=all[k];all[k]=all[j];all[j]=t;}
+  all.forEach(function(f){strip.appendChild(f);});
   var figs=strip.querySelectorAll('figure');
   if(!figs.length)return;
   function index(){var x=strip.scrollLeft,best=0;figs.forEach(function(f,i){if(f.offsetLeft-strip.offsetLeft<=x+4)best=i;});return best;}
