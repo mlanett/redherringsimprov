@@ -108,7 +108,9 @@ section{padding-block:56px}
 .how li::before{counter-increment:s;content:counter(s);font:400 22px/38px var(--display);text-align:center;width:38px;height:38px;border:1.5px solid var(--brass);color:var(--brass);transform:rotate(45deg)}
 .how li::before{transform:none}
 .portrait{aspect-ratio:4/5;max-width:100%;background:center/cover;filter:saturate(.9)}
-.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+/* four across; a short last row sits centered */
+.cast{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:26px}
+.cast .castmember{flex:0 1 calc((100% - 48px)/4)}
 .castmember{border:1px solid var(--ink-3);padding:14px;text-align:center;color:var(--paper);font:500 15px/1.4 var(--label);letter-spacing:.06em}
 .castmember .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05)}
 .castmember .ph{aspect-ratio:1;border-radius:50%;background:var(--ink-2);margin:0 auto 12px;width:min(160px,100%);display:grid;overflow:hidden;box-shadow:0 0 0 1px var(--ink-3),0 0 0 4px var(--ink),0 0 0 5px var(--brass);place-items:center;color:var(--deco-soft);font:400 26px var(--display)}
@@ -196,4 +198,4 @@ body{margin:0}
 .na-ticket h3 a.show-link:focus-visible{outline:1.5px solid var(--brass);outline-offset:2px}
 .na-ticket .body p{position:relative}
 .na-ticket .soon{position:relative;color:#6fd6c2}
-@media (max-width:560px){.cast{grid-template-columns:repeat(2,1fr);gap:12px}.castmember{padding:12px 8px}}
+@media (max-width:560px){.cast{gap:12px}.cast .castmember{flex-basis:calc((100% - 12px)/2);padding:12px 8px}}
