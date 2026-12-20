@@ -4,12 +4,34 @@
 document.querySelectorAll('.strip-nav').forEach(function(nav){
   var strip=nav.nextElementSibling;
   var all=Array.prototype.slice.call(strip.querySelectorAll('figure'));
-  /* Shuffle, but never put two photos from the same show date side by side
-     (including last-to-first, since the strip wraps around). */
+  /* Shuffle so neighbours differ in two ways: never two photos from the same
+     show date side by side (including last-to-first, since the strip wraps
+     around), and never two with the same size of group (2 people, 3 people,
+     4 or more; set by data-people on each figure). Most photos are duos, so
+     the group-size rule can't also hold across the wrap. */
   function date(f){var b=f.querySelector('figcaption b');return b?b.textContent:'';}
+  function size(f){var n=+f.dataset.people||0;return n>=4?4:n;}
   function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}}
-  function ok(a){for(var k=0;k<a.length;k++){if(a.length>1&&date(a[k])===date(a[(k+1)%a.length]))return false;}return true;}
-  for(var tries=0;tries<2000;tries++){shuffle(all);if(ok(all))break;}
+  function datesOk(a){for(var k=0;k<a.length;k++){if(a.length>1&&date(a[k])===date(a[(k+1)%a.length]))return false;}return true;}
+  /* Build left to right, always drawing from the group size with the most
+     photos left, so the biggest group gets spread out first. */
+  function build(){
+    var left=all.slice(),out=[],prev=null;shuffle(left);
+    while(left.length){
+      var fit=left.filter(function(f){return !prev||(date(f)!==date(prev)&&size(f)!==size(prev));});
+      if(!fit.length)return null;
+      var n={};left.forEach(function(f){n[size(f)]=(n[size(f)]||0)+1;});
+      var most=Math.max.apply(null,fit.map(function(f){return n[size(f)];}));
+      var pick=fit.filter(function(f){return n[size(f)]===most;});
+      prev=pick[Math.floor(Math.random()*pick.length)];
+      out.push(prev);left.splice(left.indexOf(prev),1);
+    }
+    return datesOk(out)?out:null;
+  }
+  var order=null;
+  for(var tries=0;tries<500&&!order;tries++)order=build();
+  if(order)all=order;
+  else for(tries=0;tries<2000;tries++){shuffle(all);if(datesOk(all))break;}
   all.forEach(function(f){strip.appendChild(f);});
   var figs=strip.querySelectorAll('figure');
   if(!figs.length)return;
